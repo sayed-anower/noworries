@@ -1,0 +1,71 @@
+// This how we import modules.
+// path1.md exports a & path2.m exports b.
+use a, b from 'path1.m', 'path2.m';
+
+// This is how we comment.
+
+/**/
+//
+
+// This is how we declare variables with only 2 types support. String and Module/Element. And variables end with ';'.
+
+a1 = '1';
+b1 = 'abc';
+
+// This is how it changed the value.
+b1 = '2';
+
+// one var can be another var value.
+c1 = b1;
+
+// This is how we declare a element.
+ 
+// element values are seperated by ',' & end with ';'
+
+// a variable can contain a module
+
+myVar = button:
+id: 'myId',
+child: a: txt: "my button", // It also works if I don't add any  configuration like this child: a,
+txt: b1; // b1 variable
+
+
+// a is like this in 'path1.m' file.
+
+// export keyword to export an element or variable.
+
+export button:
+// we can only change txt in configuration, because it declared as this.txt.
+txt: this.txt;
+
+export c1; // it is a variable
+
+// This how compiler will finally convert.
+// It takes a config.js like this 
+const app = {
+  pages: {
+  "/" : "page.m"
+  }
+}
+
+// compiler read page.m & then find out connected page like modules that user imported. Then read those files to compile.
+
+// finally it saves pages in app.build.pages["/"].html = "final html"
+
+
+// Ignore all comments, and every elemnt will be converted to pure html. id means element id, style & cls both added to element class, txt means element text & child means element child, and ignore others. And every element name must be valid and exist in language if doesn't then throw error.
+
+// and use an object for existing elements & tags. So, I can add, edit easily.
+
+// this language has some Elements button, link and container.
+
+// User can declare a module without any configuration.
+// like this
+
+// without configuration
+button;
+
+// with configuration
+button: style: "m-2";
+
+// Don't use document or browser obj, cuz it run on both, browser & nodejs.
